@@ -39,7 +39,6 @@ struct OstroSwiftApp: App {
         switch route {
         case .home:              ContentView(viewModel: delegate.viewModel)
         case .settings:          Text("Settings (add SettingsView here)")
-        case .aiChat:            Text("AI Chat (add AIChatView here)")
         case .deepLink:    Text("Deep link handler")
         }
     }

@@ -30,24 +30,18 @@ final class ContentViewModel: ObservableObject {
     // MARK: - OstroSwift Services
     // Inject these into your feature ViewModels via init — never read them in Views.
 
-    let aiService: any AIResponding
     let database: Database
-    let settingsStore: any AISettingsProviding
     let router: any RouterProviding
     let errorHandler: ErrorHandler
 
     // MARK: - Init
 
     init(
-        aiService: any AIResponding,
         database: Database,
-        settingsStore: any AISettingsProviding,
         router: any RouterProviding,
         errorHandler: ErrorHandler
     ) {
-        self.aiService     = aiService
         self.database      = database
-        self.settingsStore = settingsStore
         self.router        = router
         self.errorHandler  = errorHandler
     }

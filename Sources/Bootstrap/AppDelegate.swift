@@ -14,9 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let container = AppBootstrap.boot()
         self.container = container
         self.viewModel = ContentViewModel(
-            aiService: container.aiService,
             database: container.database,
-            settingsStore: container.settingsStore,
             router: container.router,
             errorHandler: container.errorHandler
         )

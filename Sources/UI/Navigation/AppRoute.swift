@@ -14,7 +14,6 @@ enum AppRoute: Hashable, Sendable, Identifiable {
     // MARK: - Root routes (add feature routes in AppRoute+<Feature>.swift)
     case home
     case settings
-    case aiChat
 
     // MARK: - Custom deep-link
     /// Generic deep-link route for URL-scheme navigation.
@@ -25,7 +24,6 @@ enum AppRoute: Hashable, Sendable, Identifiable {
         switch self {
         case .home:                         return "home"
         case .settings:                     return "settings"
-        case .aiChat:                       return "aiChat"
         case .deepLink(let path, let params):
             let sorted = params.sorted { $0.key < $1.key }.map { "\($0)=\($1)" }.joined(separator: ",")
             return "deepLink-\(path)-\(sorted)"

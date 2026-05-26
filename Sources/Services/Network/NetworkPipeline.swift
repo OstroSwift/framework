@@ -2,7 +2,7 @@ import Foundation
 import os
 
 /// Executes URLRequests through an ordered interceptor chain with configurable retry.
-/// Used by ProviderClient implementations — never called from ViewModels or AIService directly.
+/// Used by service implementations — never called from ViewModels directly.
 struct NetworkPipeline: Sendable {
 
     private let interceptors: [any RequestInterceptor]

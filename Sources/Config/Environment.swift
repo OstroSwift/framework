@@ -1,7 +1,7 @@
 import Foundation
 
 /// Compile-time environment selection. Override at runtime via APP_ENVIRONMENT env var.
-/// Never read ProcessInfo directly outside AppBootstrap and AISettingsStore.
+/// Never read ProcessInfo directly outside AppBootstrap.
 enum AppEnvironment: String, Sendable, CaseIterable {
     case development
     case staging

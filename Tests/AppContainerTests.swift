@@ -4,15 +4,6 @@ import XCTest
 // MARK: - Mock Doubles
 // Concrete test doubles are named only here — never in production code.
 
-struct MockAIResponding: AIResponding {
-    var stubbedResponse: String = "mock response"
-    var stubbedError: Error?
-    func respond(to prompt: String, images: [Data]) async throws -> String {
-        if let error = stubbedError { throw error }
-        return stubbedResponse
-    }
-}
-
 final class MockSettingsRepository: SettingsRepository {
     private var store: [String: String] = [:]
     func set(_ value: String, for key: String) throws { store[key] = value }
@@ -38,30 +29,11 @@ final class MockRouter: RouterProviding {
 @MainActor
 final class AppContainerTests: XCTestCase {
 
-    func test_testOverrideInit_usesInjectedAIService() async throws {
-        let mock      = MockAIResponding(stubbedResponse: "hello")
-        let container = AppContainer(aiService: mock)
-        let result    = try await container.aiService.respond(to: "test", images: [])
-        XCTAssertEqual(result, "hello")
-    }
-
     func test_testOverrideInit_usesInjectedSettingsRepository() throws {
         let repo      = MockSettingsRepository()
         try repo.set("value", for: "key")
         let container = AppContainer(settingsRepository: repo)
         XCTAssertEqual(container.database.value(for: "key"), "value")
-    }
-
-    func test_productionInit_aiServiceUnsupportedProviderThrows() async {
-        let container = AppContainer()
-        do {
-            _ = try await container.aiService.respond(to: "test", images: [])
-            XCTFail("Expected AIServiceError.unsupportedProvider")
-        } catch AIServiceError.unsupportedProvider {
-            // expected — no clients registered yet
-        } catch {
-            XCTFail("Unexpected error: \(error)")
-        }
     }
 }
 
@@ -96,22 +68,6 @@ final class SettingsRepositoryTests: XCTestCase {
         let keys = try repo.allKeys()
         XCTAssertTrue(keys.contains("k1"))
         XCTAssertTrue(keys.contains("k2"))
-    }
-}
-
-// MARK: - AISettingsStore Tests
-
-final class AISettingsStoreTests: XCTestCase {
-
-    func test_defaultProvider_isOpenAI() {
-        let store = AISettingsStore()
-        XCTAssertEqual(store.selectedProvider, .openAI)
-    }
-
-    func test_set_updatesCache() {
-        let store = AISettingsStore()
-        store.set("anthropic", for: "settings.provider")
-        XCTAssertEqual(store.value(for: "settings.provider"), "anthropic")
     }
 }
 
@@ -199,7 +155,7 @@ final class AppRouterTests: XCTestCase {
     func test_popToRoot_clearsPath() {
         let router = AppRouter()
         router.navigate(to: .settings)
-        router.navigate(to: .aiChat)
+        router.navigate(to: .home)
         router.popToRoot()
         XCTAssertTrue(router.navigationPath.isEmpty)
     }

@@ -29,10 +29,6 @@ final class ConfigManager: ConfigProvider {
         store[NetworkConfig.REQUEST_TIMEOUT_KEY]   = NetworkConfig.defaultRequestTimeout
         store[DatabaseConfig.DATABASE_PATH_KEY]    = DatabaseConfig.defaultSQLitePath.path
 
-        for provider in AIProvider.allCases {
-            store["endpoint.\(provider.rawValue)"] = provider.defaultBaseURL
-        }
-
         let seeded = store.count
         LoggingConfig.config.info("ConfigManager seeded \(seeded) default(s)")
     }

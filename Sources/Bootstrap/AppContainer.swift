@@ -18,18 +18,12 @@ final class AppContainer {
 
     // MARK: - Configuration
 
-    let settingsStore: any AISettingsProviding
     let configManager: any ConfigProvider
 
     // MARK: - Persistence
 
     let settingsRepository: any SettingsRepository
     let database: Database
-
-    // MARK: - AI
-
-    let aiProviderFactory: any AIProviderFactory
-    let aiService: any AIResponding
 
     // MARK: - Network
 
@@ -92,24 +86,15 @@ final class AppContainer {
         let eventBus       = EventBus()
         let taskQueue      = TaskQueue()
         let cache          = MemoryCache()
-        let settingsStore  = AISettingsStore()
         let configManager  = ConfigManager()
         configManager.seedDefaults()
         let settingsRepository = SettingsRepositoryImpl(config: DatabaseConfig.current)
         let database       = Database(repository: settingsRepository)
         let session        = URLSession(configuration: .default)
         let interceptors: [any RequestInterceptor] = [
-            LoggingInterceptor(),
-            AuthInterceptor(settingsStore: settingsStore)
+            LoggingInterceptor()
         ]
-        let networkPipeline   = NetworkPipeline(interceptors: interceptors, session: session)
-        let aiProviderFactory = AIServiceProvider()
-        let aiService         = AIService(
-            factory: aiProviderFactory,
-            settingsStore: settingsStore,
-            configProvider: configManager,
-            session: session
-        )
+        let networkPipeline = NetworkPipeline(interceptors: interceptors, session: session)
         let errorHandler        = ErrorHandler(eventBus: eventBus)
         let moduleRegistry      = ModuleRegistry()
         let router              = AppRouter()
@@ -128,13 +113,10 @@ final class AppContainer {
         self.eventBus           = eventBus
         self.taskQueue          = taskQueue
         self.cache              = cache
-        self.settingsStore      = settingsStore
         self.configManager      = configManager
         self.settingsRepository = settingsRepository
         self.database           = database
         self.networkPipeline    = networkPipeline
-        self.aiProviderFactory  = aiProviderFactory
-        self.aiService          = aiService
         self.errorHandler       = errorHandler
         self.moduleRegistry     = moduleRegistry
         self.router             = router
@@ -163,13 +145,10 @@ final class AppContainer {
         eventBus: EventBus = EventBus(),
         taskQueue: TaskQueue = TaskQueue(),
         cache: any Caching = MemoryCache(),
-        settingsStore: any AISettingsProviding  = AISettingsStore(),
-        configManager: any ConfigProvider       = ConfigManager(),
+        configManager: any ConfigProvider = ConfigManager(),
         settingsRepository: any SettingsRepository = SettingsRepositoryImpl(config: DatabaseConfig.current),
         database: Database? = nil,
         networkPipeline: NetworkPipeline = NetworkPipeline(retryPolicy: .none, session: URLSession(configuration: .ephemeral)),
-        aiProviderFactory: any AIProviderFactory = AIServiceProvider(),
-        aiService: (any AIResponding)? = nil,
         errorHandler: ErrorHandler? = nil,
         moduleRegistry: ModuleRegistry? = nil,
         router: AppRouter? = nil,
@@ -187,18 +166,10 @@ final class AppContainer {
         self.eventBus           = eventBus
         self.taskQueue          = taskQueue
         self.cache              = cache
-        self.settingsStore      = settingsStore
         self.configManager      = configManager
         self.settingsRepository = settingsRepository
         self.database           = database ?? Database(repository: settingsRepository)
         self.networkPipeline    = networkPipeline
-        self.aiProviderFactory  = aiProviderFactory
-        self.aiService          = aiService ?? AIService(
-            factory: aiProviderFactory,
-            settingsStore: settingsStore,
-            configProvider: configManager,
-            session: session
-        )
         self.errorHandler       = errorHandler ?? ErrorHandler(eventBus: eventBus)
         self.moduleRegistry     = moduleRegistry ?? ModuleRegistry()
         let resolvedRouter       = router ?? AppRouter()

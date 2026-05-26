@@ -1,7 +1,7 @@
 import Foundation
 
 /// Compile-time application constants.
-/// Never edited at runtime — use AISettingsStore for runtime user config.
+/// Never edited at runtime — use Config facade for runtime reads.
 enum AppConfig {
     static let bundleIdentifier: String = Bundle.main.bundleIdentifier ?? "com.ostro.framework"
 
