@@ -35,7 +35,7 @@ final class AIService: AIResponding {
         }
 
         let baseURL = configProvider.url("endpoint.\(provider.rawValue)")
-                   ?? NetworkConfig.defaultBaseURL(for: provider)
+                   ?? provider.defaultBaseURL
         let headers = buildHeaders(for: provider)
 
         LoggingConfig.aiService.info("Sending prompt to \(provider.rawValue) / \(model)")

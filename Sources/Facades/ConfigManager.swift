@@ -30,7 +30,7 @@ final class ConfigManager: ConfigProvider {
         store[DatabaseConfig.DATABASE_PATH_KEY]    = DatabaseConfig.defaultSQLitePath.path
 
         for provider in AIProvider.allCases {
-            store["endpoint.\(provider.rawValue)"] = NetworkConfig.defaultBaseURL(for: provider)
+            store["endpoint.\(provider.rawValue)"] = provider.defaultBaseURL
         }
 
         let seeded = store.count
