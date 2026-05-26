@@ -1,0 +1,28 @@
+# Swift / Xcode
+.DS_Store
+/.build
+/build
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# SPM
+.swiftpm/
+Package.resolved
+
+# OS
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+*.swo
+*~
+
+# Secrets — never commit
+*.env
+secrets.json

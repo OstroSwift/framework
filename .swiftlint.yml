@@ -1,0 +1,87 @@
+excluded:
+  - .build
+  - scripts
+  - Tests
+
+disabled_rules:
+  - todo
+
+analyzer_rules:
+  - unused_import
+
+opt_in_rules:
+  - empty_count
+  - redundant_discardable_let
+  - unused_optional_binding
+  - redundant_nil_coalescing
+  - explicit_init
+  - closure_spacing
+  - operator_usage_whitespace
+  - empty_string
+  - contains_over_first_not_nil
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - redundant_type_annotation
+  - force_unwrapping
+  - force_try
+  - implicitly_unwrapped_optional
+  - fatal_error_message
+  - vertical_parameter_alignment_on_call
+  - multiline_arguments
+  - multiline_parameters
+  - overridden_super_call
+  - toggle_bool
+
+# Identifier name: allow short names used idiomatically in Swift
+# (e.g. 'i' in for-loops, 'x/y' in geometry, 'e' in catch, etc.)
+# allowed_symbols includes '_' so SCREAMING_SNAKE_CASE config key constants are permitted.
+identifier_name:
+  min_length:
+    warning: 1
+    error: 1
+  max_length:
+    warning: 60
+    error: 80
+  allowed_symbols:
+    - _
+  excluded:
+    - id
+    - ok
+    - db
+    - fm
+    - op
+
+# Line length: warn at 160, hard-error only above 250
+line_length:
+  warning: 160
+  error: 250
+  ignores_urls: true
+  ignores_comments: true
+
+file_length:
+  warning: 500
+  error: 1000
+
+# StateMachine uses intentional 3-member named tuples (from/event/to)
+large_tuple:
+  warning: 4
+  error: 6
+
+type_body_length:
+  warning: 200
+  error: 200
+
+function_body_length:
+  warning: 80
+  error: 120
+
+cyclomatic_complexity:
+  warning: 10
+  error: 20
+
+# Nesting
+nesting:
+  type_level:
+    warning: 3
+  function_level:
+    warning: 5
